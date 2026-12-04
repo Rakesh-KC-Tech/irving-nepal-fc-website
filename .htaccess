@@ -1,0 +1,50 @@
+# Irving Nepal FC - site-wide server rules (IONOS / Apache)
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# ---- 1. One secure canonical address: https://irvingnepalfc.com ----
+# Checks both the direct HTTPS flag and the proxy header, so it can't loop
+# if the host terminates SSL in front of Apache.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://irvingnepalfc.com%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.irvingnepalfc\.com$ [NC]
+RewriteRule ^ https://irvingnepalfc.com%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ---- 1b. Old URLs from the club's previous WordPress site (Google still crawls them) ----
+<IfModule mod_rewrite.c>
+RewriteRule ^shop/?$ https://irvingnepalfc.com/#shop [R=301,L,NE]
+RewriteRule ^(join|register)/?$ https://irvingnepalfc.com/join-a-soccer-team-dfw.html [R=301,L]
+RewriteRule ^(academy|youth)/?$ https://irvingnepalfc.com/youth-soccer-academy-irving-tx.html [R=301,L]
+RewriteRule ^(uncategorized|category|tag|author|blog|feed|wp-content|wp-includes|wp-admin)(/.*)?$ https://irvingnepalfc.com/ [R=301,L]
+RewriteRule ^(wp-login\.php|xmlrpc\.php)$ https://irvingnepalfc.com/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://irvingnepalfc.com/ [R=301,L]
+</IfModule>
+
+# ---- 2. Compression for text files ----
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# ---- 3. Browser caching ----
+# HTML and the small root files are always re-checked so updates show at once;
+# images are kept for a week (new images get new file names or ?v= tags).
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|ico)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+
+# ---- 4. Security headers ----
+Header always set Strict-Transport-Security "max-age=2592000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

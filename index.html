@@ -1974,7 +1974,7 @@
         <div class="app-icon-box"><img src="https://play-lh.googleusercontent.com/Dd3wSl2I5uylShhyIrEgLqQmkhRgq-hwahEK8nZ7hTMNg2eV4Rxxj-1Ui49Buh-edCsyrve9D9t_1qcPnYDMCw=s160" alt="ClubVerse app icon" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='⚽';"/></div>
         <div class="eyebrow" style="color:#fff;">Get The App</div>
         <h2>Run Your Club Life On ClubVerse</h2>
-        <p>Irving Nepal FC connects with players and families through ClubVerse — track live matches, RSVP to events, follow stats and leaderboards, and chat with the team, all in one app.</p>
+        <p>Irving Nepal FC connects with players and families through ClubVerse — track live matches, RSVP to events, follow stats and leaderboards, and chat with the team, all in one app. <a href="/clubverse-partnership.html" style="color:#fff;text-decoration:underline;">Read about our partnership</a>.</p>
         <div class="app-features">
           <span>Live match center with real-time goal tracking</span>
           <span>Player stats, leaderboards &amp; Player of the Match voting</span>
@@ -2697,6 +2697,7 @@
           <li><a href="/nepali-soccer-club-irving-tx.html">Soccer in Irving, TX</a></li>
           <li><a href="/nepali-soccer-club-euless-tx.html">Soccer in Euless, TX</a></li>
           <li><a href="/nepali-soccer-club-dallas-tx.html">Nepali Soccer near Dallas</a></li>
+          <li><a href="/clubverse-partnership.html">Our ClubVerse Partnership</a></li>
         </ul>
       </div>
       <div>
@@ -4535,6 +4536,17 @@ function renderAnnouncement(a){
     imgWrap.innerHTML = one.full
       ? `<a href="${one.src}" target="_blank" rel="noopener" class="announce-img-link"><img class="announce-img announce-img-full" src="${one.src}" alt="${one.alt || ''}"></a>`
       : `<img class="announce-img" src="${one.src}" alt="">`;
+    // If the banner can't load (ad/content blocker, bad connection), show the club crest instead of an empty box.
+    const bannerImg = imgWrap.querySelector('img');
+    if(bannerImg){
+      const useFallback = ()=>{
+        modal.classList.remove('is-single-full');
+        imgWrap.className = '';
+        imgWrap.innerHTML = `<div class="announce-img announce-img-fallback"><img src="https://portal.irvingnepalfc.com/crest.png" alt="Irving Nepal FC"></div>`;
+      };
+      bannerImg.addEventListener('error', useFallback, { once:true });
+      if(bannerImg.complete && bannerImg.naturalWidth === 0 && bannerImg.src) useFallback();
+    }
   } else {
     modal.classList.remove('is-dual');
     imgWrap.className = '';

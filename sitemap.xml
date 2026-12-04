@@ -1,15 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  This site is a single-page app — every section (Team, Fixtures,
-  Tournaments, etc.) lives at this one URL with JavaScript swapping which
-  section is visible, so there is only one real crawlable URL here today.
-  Real per-article content with its own URLs lives on the portal
-  (portal.irvingnepalfc.com/news/...), which has its own sitemap.
--->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://irvingnepalfc.com/</loc>
+    <lastmod>2026-11-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/join-a-soccer-team-dfw.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/youth-soccer-academy-irving-tx.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/irving-nepal-fc-tournaments-2026.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/nepali-soccer-club-irving-tx.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/nepali-soccer-club-euless-tx.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/nepali-soccer-club-dallas-tx.html</loc>
+    <lastmod>2026-11-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://irvingnepalfc.com/clubverse-partnership.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
