@@ -1,0 +1,31 @@
+# Irving Nepal FC - Cloudflare Pages redirects (replaces the old Apache .htaccess rules)
+# Old URLs from the club's previous WordPress site (Google still crawls them).
+
+/shop            /#shop                                  301
+/shop/           /#shop                                  301
+/join            /join-a-soccer-team-dfw.html            301
+/join/           /join-a-soccer-team-dfw.html            301
+/register        /join-a-soccer-team-dfw.html            301
+/register/       /join-a-soccer-team-dfw.html            301
+/academy         /youth-soccer-academy-irving-tx.html    301
+/academy/        /youth-soccer-academy-irving-tx.html    301
+/youth           /youth-soccer-academy-irving-tx.html    301
+/youth/          /youth-soccer-academy-irving-tx.html    301
+
+/uncategorized   /   301
+/uncategorized/* /   301
+/category        /   301
+/category/*      /   301
+/tag             /   301
+/tag/*           /   301
+/author          /   301
+/author/*        /   301
+/blog            /   301
+/blog/*          /   301
+/feed            /   301
+/feed/*          /   301
+/wp-content/*    /   301
+/wp-includes/*   /   301
+/wp-admin/*      /   301
+/wp-login.php    /   301
+/xmlrpc.php      /   301
